@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Visualización Arquitectónica de Alta Gama</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Plus+Jakarta+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alpine: '#FBFBFB',
+                        lithium: '#D1D5DB',
+                        matte: '#111111',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FBFBFB; color: #111111; overflow-x: hidden; }
+        
+        /* Custom Before/After Slider */
+        .comparison-slider { position: relative; width: 100%; height: 500px; overflow: hidden; }
+        .comparison-slider img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .img-after { width: 50%; border-right: 2px solid white; z-index: 10; }
+        .slider-handle {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; background: white; border-radius: 50%;
+            cursor: ew-resize; z-index: 20; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        /* Glassmorphism */
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        
+        /* Image Hover Effect */
+        .project-card img { transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
+        .project-card:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center glass border-b border-gray-100">
+        <div class="text-2xl font-bold tracking-tighter uppercase">Lumina<span class="font-light text-gray-400 italic">Studio</span></div>
+        <div class="hidden md:flex space-x-12 text-xs uppercase tracking-widest font-medium">
+            <a href="#proyectos" class="hover:text-gray-500 transition">Portfolio</a>
+            <a href="#servicios" class="hover:text-gray-500 transition">Servicios</a>
+            <a href="#proceso" class="hover:text-gray-500 transition">Proceso</a>
+            <a href="#contacto" class="px-5 py-2 bg-matte text-white hover:bg-gray-800 transition">Presupuesto</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600607687940-4e524cb35797?auto=format&fit=crop&q=80&w=2000" 
+                 class="w-full h-full object-cover scale-110 opacity-90" alt="Hero ArchViz">
+            <div class="absolute inset-0 bg-black/20"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4" data-aos="fade-up" data-aos-duration="1500">
+            <h1 class="font-serif text-6xl md:text-8xl mb-4 leading-tight">La luz se vuelve <br><span class="italic">realidad.</span></h1>
+            <p class="text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto opacity-90">
+                Visualización arquitectónica de alto impacto para desarrollos residenciales y comerciales de lujo.
+            </p>
+            <div class="mt-10">
+                <a href="#proyectos" class="inline-block border border-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500">Explorar Proyectos</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO FILTERS & GRID -->
+    <section id="proyectos" class="py-24 px-8 bg-alpine">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl font-serif">Portfolio Seleccionado</h2>
+                    <p class="text-gray-500 mt-2">Explora nuestra visión del espacio y la materialidad.</p>
+                </div>
+                <div class="flex flex-wrap gap-4" data-aos="fade-left">
+                    <button onclick="filterProjects('all')" class="filter-btn text-xs uppercase tracking-widest pb-1 border-b-2 border-matte">Todos</button>
+                    <button onclick="filterProjects('residencial')" class="filter-btn text-xs uppercase tracking-widest pb-1 border-b-2 border-transparent text-gray-400 hover:text-matte transition">Residencial</button>
+                    <button onclick="filterProjects('comercial')" class="filter-btn text-xs uppercase tracking-widest pb-1 border-b-2 border-transparent text-gray-400 hover:text-matte transition">Comercial</button>
+                    <button onclick="filterProjects('interior')" class="filter-btn text-xs uppercase tracking-widest pb-1 border-b-2 border-transparent text-gray-400 hover:text-matte transition">Interiorismo</button>
+                </div>
+            </div>
+
+            <!-- Grid Bento -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6" id="project-grid">
+                <!-- Proyect 1 -->
+                <div class="md:col-span-8 overflow-hidden project-card group relative" data-category="residencial" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" class="w-full h-[500px] object-cover" alt="">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest opacity-70">Malibú, CA</span>
+                            <h3 class="text-2xl font-serif">Villa Ocean Breeze</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyect 2 -->
+                <div class="md:col-span-4 overflow-hidden project-card group relative" data-category="interior" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" class="w-full h-[500px] object-cover" alt="">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest opacity-70">Interiorismo</span>
+                            <h3 class="text-2xl font-serif">Penthouse Nórdico</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyect 3 -->
+                <div class="md:col-span-4 overflow-hidden project-card group relative" data-category="comercial" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" class="w-full h-[500px] object-cover" alt="">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest opacity-70">Corporativo</span>
+                            <h3 class="text-2xl font-serif">Torre Helium</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Proyect 4 -->
+                <div class="md:col-span-8 overflow-hidden project-card group relative" data-category="residencial" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1200" class="w-full h-[500px] object-cover" alt="">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                        <div class="text-white">
+                            <span class="text-xs uppercase tracking-widest opacity-70">Brutalismo Moderno</span>
+                            <h3 class="text-2xl font-serif">Casa de Concreto</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE & AFTER SECTION -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-serif italic text-matte">Del concepto a la hiper-realidad</h2>
+                <p class="text-gray-500 mt-4 uppercase tracking-widest text-xs">Desliza para ver la transformación</p>
+            </div>
+            
+            <div class="comparison-slider shadow-2xl" id="slider-container" data-aos="zoom-in">
+                <!-- Image After (Render) -->
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1500" alt="Render Final">
+                <!-- Image Before (Sketch/Work in progress) -->
+                <div class="img-after overflow-hidden border-r-2 border-white absolute inset-0 z-10">
+                    <img src="https://images.unsplash.com/photo-1503387762-592dee58c460?auto=format&fit=crop&q=80&w=1500" style="filter: grayscale(100%) contrast(120%);" alt="Plano Obra">
+                </div>
+                <div class="slider-handle" id="handle">
+                    <svg class="w-6 h-6 text-matte" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 4m0 0l4 4m-4-4h16m-4-4l4 4m0 0l-4 4"></path></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATERIALITY SECTION (Esferas PBR) -->
+    <section class="py-24 bg-alpine overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="text-center text-3xl font-serif mb-16" data-aos="fade-up">Precisión de Materialidad</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+                <!-- Madera -->
+                <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-32 h-32 rounded-full mb-4 shadow-inner border border-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover" alt="Oak Wood">
+                    </div>
+                    <span class="text-xs uppercase tracking-tighter font-semibold">Roble Ahumado</span>
+                </div>
+                <!-- Concreto -->
+                <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-32 h-32 rounded-full mb-4 shadow-inner border border-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516331138075-f3ad1576e0c4?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover" alt="Concrete">
+                    </div>
+                    <span class="text-xs uppercase tracking-tighter font-semibold">Concreto Visto</span>
+                </div>
+                <!-- Metal -->
+                <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-32 h-32 rounded-full mb-4 shadow-inner border border-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover" alt="Brushed Metal">
+                    </div>
+                    <span class="text-xs uppercase tracking-tighter font-semibold">Metal Cepillado</span>
+                </div>
+                <!-- Piedra -->
+                <div class="flex flex-col items-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-32 h-32 rounded-full mb-4 shadow-inner border border-gray-200 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1508289213470-3305419b7642?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover" alt="Travertine">
+                    </div>
+                    <span class="text-xs uppercase tracking-tighter font-semibold">Travertino Italiano</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicios" class="py-24 px-8 bg-matte text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <div class="space-y-4" data-aos="fade-up">
+                    <div class="text-lithium mb-6 text-4xl">01</div>
+                    <h3 class="text-2xl font-serif">Renders Estáticos High-End</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Imágenes fotorealistas con atención quirúrgica a la iluminación y la composición para marketing inmobiliario.</p>
+                </div>
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-lithium mb-6 text-4xl">02</div>
+                    <h3 class="text-2xl font-serif">Animación 3D Cinematic</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Recorridos coreografiados que narran la experiencia de habitar el espacio antes de ser construido.</p>
+                </div>
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-lithium mb-6 text-4xl">03</div>
+                    <h3 class="text-2xl font-serif">Recorridos Virtuales VR</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">Inmersión total interactiva en 360° compatible con dispositivos de Realidad Virtual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contacto" class="py-24 px-8 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20">
+            <div data-aos="fade-right">
+                <h2 class="text-5xl font-serif mb-8">Hablemos de tu <br>próximo desarrollo.</h2>
+                <p class="text-gray-500 mb-8 max-w-sm">Estamos listos para elevar tu proyecto. Agenda una llamada técnica o solicita una cotización personalizada.</p>
+                <div class="space-y-4">
+                    <p class="flex items-center gap-4 text-sm font-medium">
+                        <span class="w-8 h-px bg-matte"></span> WHATSAPP: +1 234 567 890
+                    </p>
+                    <p class="flex items-center gap-4 text-sm font-medium">
+                        <span class="w-8 h-px bg-matte"></span> EMAIL: hello@luminastudio.com
+                    </p>
+                </div>
+            </div>
+            
+            <form class="space-y-6" data-aos="fade-left">
+                <div class="grid grid-cols-2 gap-6">
+                    <input type="text" placeholder="Nombre" class="bg-transparent border-b border-gray-300 py-3 focus:border-matte outline-none text-sm transition-all w-full">
+                    <input type="email" placeholder="Email" class="bg-transparent border-b border-gray-300 py-3 focus:border-matte outline-none text-sm transition-all w-full">
+                </div>
+                <input type="text" placeholder="Tipo de Proyecto (ej. Residencial)" class="bg-transparent border-b border-gray-300 py-3 focus:border-matte outline-none text-sm transition-all w-full">
+                <textarea placeholder="Mensaje" rows="4" class="bg-transparent border-b border-gray-300 py-3 focus:border-matte outline-none text-sm transition-all w-full"></textarea>
+                <button class="bg-matte text-white px-12 py-4 text-xs uppercase tracking-widest hover:bg-gray-800 transition shadow-lg">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-8 border-t border-gray-100 text-center">
+        <p class="text-[10px] uppercase tracking-[0.3em] text-gray-400">© 2024 LUMINA ARCHVIZ STUDIO | Estética y Precisión Digital.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+
+        // Before & After Slider Logic
+        const sliderContainer = document.getElementById('slider-container');
+        const handle = document.getElementById('handle');
+        const afterImg = document.querySelector('.img-after');
+
+        const moveSlider = (e) => {
+            let x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            let rect = sliderContainer.getBoundingClientRect();
+            let position = ((x - rect.left) / rect.width) * 100;
+            
+            if (position >= 0 && position <= 100) {
+                handle.style.left = `${position}%`;
+                afterImg.style.width = `${position}%`;
+            }
+        };
+
+        sliderContainer.addEventListener('mousemove', moveSlider);
+        sliderContainer.addEventListener('touchmove', moveSlider);
+
+        // Portfolio Filter Logic
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Actualizar botones
+            buttons.forEach(btn => {
+                btn.classList.remove('border-matte', 'text-matte');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+            event.currentTarget.classList.add('border-matte', 'text-matte');
+            event.currentTarget.classList.remove('border-transparent', 'text-gray-400');
+
+            // Filtrar elementos
+            projects.forEach(project => {
+                if (category === 'all' || project.getAttribute('data-category') === category) {
+                    project.style.display = 'block';
+                    setTimeout(() => project.style.opacity = '1', 10);
+                } else {
+                    project.style.opacity = '0';
+                    setTimeout(() => project.style.display = 'none', 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
